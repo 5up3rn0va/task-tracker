@@ -1,0 +1,283 @@
+:root {
+  /* HSL Color Palette (Dark Theme / Glassmorphism) */
+  --bg-color: hsl(230, 20%, 8%);
+  --panel-bg: hsla(230, 25%, 12%, 0.6);
+  --panel-border: hsla(230, 25%, 20%, 0.4);
+  --panel-border-focus: hsla(260, 80%, 65%, 0.6);
+  
+  --text-primary: hsl(220, 20%, 95%);
+  --text-secondary: hsl(220, 12%, 70%);
+  --text-muted: hsl(220, 10%, 50%);
+  
+  /* Accent HSL colors */
+  --accent-primary: hsl(260, 85%, 62%);     /* Violet/Purple */
+  --accent-primary-glow: hsla(260, 85%, 62%, 0.35);
+  
+  --accent-success: hsl(160, 85%, 45%);     /* Teal/Emerald */
+  --accent-success-glow: hsla(160, 85%, 45%, 0.25);
+  
+  --accent-warning: hsl(38, 90%, 55%);      /* Amber/Yellow */
+  --accent-warning-glow: hsla(38, 90%, 55%, 0.25);
+  
+  --accent-danger: hsl(355, 85%, 55%);      /* Rose/Crimson */
+  --accent-danger-glow: hsla(355, 85%, 55%, 0.25);
+
+  --accent-info: hsl(195, 85%, 50%);        /* Sky Blue */
+  --accent-info-glow: hsla(195, 85%, 50%, 0.25);
+
+  /* Gradients */
+  --gradient-main: linear-gradient(135deg, hsl(260, 80%, 55%), hsl(290, 75%, 45%));
+  --gradient-glow: linear-gradient(135deg, hsla(260, 80%, 55%, 0.5), hsla(290, 75%, 45%, 0.5));
+  
+  /* Fonts */
+  --font-primary: 'Outfit', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  --font-secondary: 'Plus Jakarta Sans', sans-serif;
+  
+  /* Shadow & Blur */
+  --shadow-sm: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+  --shadow-md: 0 10px 15px -3px rgba(0, 0, 0, 0.2), 0 4px 6px -2px rgba(0, 0, 0, 0.1);
+  --shadow-lg: 0 20px 25px -5px rgba(0, 0, 0, 0.3), 0 10px 10px -5px rgba(0, 0, 0, 0.1);
+  --shadow-glow: 0 0 20px var(--accent-primary-glow);
+  
+  --blur-panel: blur(16px);
+  --radius-sm: 8px;
+  --radius-md: 14px;
+  --radius-lg: 20px;
+  --transition-smooth: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* Base Styles */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: var(--font-primary);
+  background-color: var(--bg-color);
+  color: var(--text-primary);
+  min-height: 100vh;
+  overflow-x: hidden;
+  background-image: 
+    radial-gradient(at 10% 10%, hsla(260, 60%, 15%, 0.4) 0px, transparent 50%),
+    radial-gradient(at 90% 90%, hsla(290, 50%, 15%, 0.3) 0px, transparent 50%),
+    radial-gradient(at 50% 50%, hsla(230, 20%, 8%, 0.5) 0px, var(--bg-color) 100%);
+  background-attachment: fixed;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--bg-color);
+}
+
+::-webkit-scrollbar-thumb {
+  background: hsl(230, 20%, 20%);
+  border-radius: var(--radius-sm);
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--accent-primary);
+}
+
+/* Typography Helpers */
+h1, h2, h3, h4, h5, h6 {
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  color: var(--text-primary);
+}
+
+p {
+  color: var(--text-secondary);
+  line-height: 1.6;
+}
+
+/* Glassmorphism Panel Utility */
+.glass-panel {
+  background: var(--panel-bg);
+  border: 1px solid var(--panel-border);
+  backdrop-filter: var(--blur-panel);
+  -webkit-backdrop-filter: var(--blur-panel);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-md);
+}
+
+.glass-panel-hover {
+  transition: var(--transition-smooth);
+}
+
+.glass-panel-hover:hover {
+  border-color: var(--panel-border-focus);
+  box-shadow: var(--shadow-lg), var(--shadow-glow);
+  transform: translateY(-2px);
+}
+
+/* Glass Input Utility */
+.glass-input {
+  width: 100%;
+  padding: 0.75rem 1rem;
+  background: hsla(230, 25%, 6%, 0.4);
+  border: 1px solid var(--panel-border);
+  border-radius: var(--radius-sm);
+  color: var(--text-primary);
+  font-family: var(--font-secondary);
+  font-size: 0.95rem;
+  outline: none;
+  transition: var(--transition-smooth);
+}
+
+.glass-input:focus {
+  border-color: var(--accent-primary);
+  box-shadow: 0 0 0 3px var(--accent-primary-glow);
+  background: hsla(230, 25%, 6%, 0.7);
+}
+
+.glass-input::placeholder {
+  color: var(--text-muted);
+}
+
+/* Buttons */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  padding: 0.75rem 1.25rem;
+  border-radius: var(--radius-sm);
+  font-family: var(--font-primary);
+  font-weight: 600;
+  font-size: 0.95rem;
+  cursor: pointer;
+  border: none;
+  outline: none;
+  transition: var(--transition-smooth);
+  text-decoration: none;
+}
+
+.btn-primary {
+  background: var(--gradient-main);
+  color: white;
+  box-shadow: var(--shadow-md);
+}
+
+.btn-primary:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 4px 20px hsla(260, 85%, 62%, 0.4);
+  filter: brightness(1.1);
+}
+
+.btn-primary:active {
+  transform: translateY(0);
+}
+
+.btn-secondary {
+  background: hsla(230, 20%, 20%, 0.5);
+  border: 1px solid var(--panel-border);
+  color: var(--text-primary);
+}
+
+.btn-secondary:hover {
+  background: hsla(230, 20%, 20%, 0.8);
+  border-color: var(--text-secondary);
+}
+
+.btn-danger {
+  background: var(--accent-danger);
+  color: white;
+  box-shadow: var(--shadow-md);
+}
+
+.btn-danger:hover {
+  filter: brightness(1.1);
+  box-shadow: 0 4px 15px var(--accent-danger-glow);
+  transform: translateY(-1px);
+}
+
+/* Badges */
+.badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.25rem 0.6rem;
+  border-radius: 50px;
+  font-size: 0.75rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.badge-low {
+  background-color: hsla(160, 85%, 45%, 0.12);
+  color: var(--accent-success);
+  border: 1px solid hsla(160, 85%, 45%, 0.2);
+}
+
+.badge-medium {
+  background-color: hsla(38, 90%, 55%, 0.12);
+  color: var(--accent-warning);
+  border: 1px solid hsla(38, 90%, 55%, 0.2);
+}
+
+.badge-high {
+  background-color: hsla(355, 85%, 55%, 0.12);
+  color: var(--accent-danger);
+  border: 1px solid hsla(355, 85%, 55%, 0.2);
+}
+
+.badge-todo {
+  background-color: hsla(195, 85%, 50%, 0.12);
+  color: var(--accent-info);
+  border: 1px solid hsla(195, 85%, 50%, 0.2);
+}
+
+.badge-in-progress {
+  background-color: hsla(38, 90%, 55%, 0.12);
+  color: var(--accent-warning);
+  border: 1px solid hsla(38, 90%, 55%, 0.2);
+}
+
+.badge-completed {
+  background-color: hsla(160, 85%, 45%, 0.12);
+  color: var(--accent-success);
+  border: 1px solid hsla(160, 85%, 45%, 0.2);
+}
+
+/* Animations */
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes slideInRight {
+  from { transform: translateX(100%); opacity: 0; }
+  to { transform: translateX(0); opacity: 1; }
+}
+
+@keyframes pulseGlow {
+  0% { box-shadow: 0 0 10px var(--accent-primary-glow); }
+  50% { box-shadow: 0 0 20px hsla(260, 85%, 62%, 0.5); }
+  100% { box-shadow: 0 0 10px var(--accent-primary-glow); }
+}
+
+.animate-fade-in {
+  animation: fadeIn 0.4s ease-out forwards;
+}
+
+/* Responsive grid layout */
+.responsive-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+  gap: 1.5rem;
+}
+
+@media (max-width: 768px) {
+  .responsive-grid {
+    grid-template-columns: 1fr;
+  }
+}
